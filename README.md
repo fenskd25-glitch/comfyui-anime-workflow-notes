@@ -1,11 +1,29 @@
-# ComfyUI 动漫生图工作流与实测笔记
+# ComfyUI 动漫生图、视频工作流与实测笔记
+
+**[下载 Wan 视频工具包 ZIP](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest/download/wan-video-kit.zip)**　·　[视频安装与操作](video-kit/README.md)　·　[AI 助手安装视频包](video-kit/AGENTS.md)
 
 **[下载 Anima 生图工具包 ZIP](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest/download/anima-image-kit.zip)**　·　[安装说明](image-kit/README.md)　·　[AI 助手安装指南](image-kit/AGENTS.md)　·　[版本记录](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases)
 
 | 入口 | 能做什么 |
 | --- | --- |
 | **06 文生图** | 标准和 2K 精修一键切换，共用人物、动作和穿搭设置 |
+| **08 图生视频** | 单图、首尾帧、续写、已有视频配音。轻量对口型保留三种风格、嘴位预览与偏移微调 |
 | **09 图生图** | 剧情延展或更换人物，支持人物自动蒙版、原衣识别、保留衣服、改色、分别指定两侧袖长 |
+| **10 双视频衔接** | 直接拼接、去重复帧、淡入淡出、AI 自然过渡，按帧率对齐声音 |
+
+## 安装 08 和 10
+
+**自己安装**　完整解压视频包，将 Windows 便携版 ComfyUI 文件夹拖到 `Install-Windows.cmd`。第一次选 **1 完整版** 或 **2 轻量版**，第二次选 **1 补齐缺项** 或 **2 仅复制文件**。阅读上游条款后再下载。重启后打开「工作流 → WanVideoKit」。
+
+已有视频只需配音、对口型、直接拼接或叠化，选轻量版即可，缺少人脸模型时下载约 **44.6 MB**。从图片生成、续写或 AI 过渡选完整版，模型全缺约 **18.25 GB**。两个版本共用口型节点。
+
+**复制给 AI 助手**
+
+> 请从 https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest 下载 wan-video-kit.zip，核对发布页 SHA-256，按包内 AGENTS.md 给现有 ComfyUI 安装 08 和 10。先检查已有模型和依赖，说明完整版与轻量版各缺多少。保留轻量对口型，不覆盖原文件。下载模型、安装依赖、重启前先征得我的同意。最后分别说明安装、节点检查和实际出片的结果。
+
+**English** · [Download the video kit](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest/download/wan-video-kit.zip) for Wan image-to-video, continuation, dubbing, lip sync and transitions. Lite handles existing clips without Wan weights.
+
+## 安装 06 和 09
 
 **自己安装**　已有 Windows 便携版 ComfyUI 时，完整解压，把便携版文件夹拖到 `Install-Windows.cmd` 上。阅读模型许可后选 1 补齐缺项，或选 2 只复制文件。重启后在工作流列表打开 `AnimaKit → 06`。模型不随包分发，全部缺少时需另下载约 6.39 GB。
 
@@ -58,7 +76,7 @@ python examples/check_edit.py before.png after.png allowed.png
 - **做过实测**　单张写字图的 CPU 标签分数、姿态描述、Anima 换人和袖口修正。姿势回归包括 5 张测试图和 7 个旧样例，含预期拒识与部分识别。
 - **检查过成片**　[七组音画衔接](docs/video.md#从成片反查第二段的起点)覆盖直接拼接、去重、叠化、AI 过渡、混合帧率和无声片段。另有一次低头侧脸的轻量口型与原生 S2V 对照。
 - **结论边界**　同一构图的五组局部像素数据不能推算其他场景的成功率。声音相关系数只能帮助定位音轨，嘴型需要逐帧看。
-- **公开内容**　公开的 06、09 工作流使用全新示例，配套节点和安装器位于 [image-kit](image-kit)。仓库不含个人素材、成品、模型权重或运行日志。视频部分提供实测笔记和教学示例。
+- **公开内容**　图片包 [image-kit](image-kit) 与视频包 [video-kit](video-kit) 包含工作流、配套节点和安装器。提示词采用公开示例。仓库不含个人素材、成品、模型权重或运行日志。
 
 欢迎在 [Issues](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/issues) 里贴复现条件。提供裁切情况、关键标签分数、蒙版范围或输入输出帧率，通常就足以开始定位。请只分享自己有权公开的素材。
 

@@ -1,0 +1,2443 @@
+{
+  "id": "24ec2a54-5da1-5136-b875-f84b0b7470da",
+  "revision": 0,
+  "last_node_id": 100,
+  "last_link_id": 38,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [
+        560,
+        1618
+      ],
+      "size": [
+        515,
+        78
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "高噪主模型（14B Q3 · 🔴勿改）",
+      "properties": {
+        "Node name for S&R": "UnetLoaderGGUF"
+      },
+      "widgets_values": [
+        "Wan2.2-I2V-A14B-HighNoise-Q3_K_S.gguf"
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 2,
+      "type": "UnetLoaderGGUF",
+      "pos": [
+        560,
+        2070
+      ],
+      "size": [
+        515,
+        78
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "低噪主模型（14B Q3 · 🔴勿改）",
+      "properties": {
+        "Node name for S&R": "UnetLoaderGGUF"
+      },
+      "widgets_values": [
+        "Wan2.2-I2V-A14B-LowNoise-Q3_K_S.gguf"
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoaderGGUF",
+      "pos": [
+        25,
+        2268
+      ],
+      "size": [
+        460,
+        98
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            7,
+            8
+          ]
+        }
+      ],
+      "title": "文本编码器（UMT5 Q4 · 🔴type=wan 勿改）",
+      "properties": {
+        "Node name for S&R": "CLIPLoaderGGUF"
+      },
+      "widgets_values": [
+        "umt5-xxl-encoder-Q4_K_M.gguf",
+        "wan"
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        25,
+        2432
+      ],
+      "size": [
+        460,
+        74
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            9,
+            27
+          ]
+        }
+      ],
+      "title": "14B 专用 VAE（wan_2.1_vae · 🔴勿改）",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "wan_2.1_vae.safetensors"
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        25,
+        92
+      ],
+      "size": [
+        456,
+        310
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "首图  ·  单图 / 首尾帧",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 11,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        560,
+        1762
+      ],
+      "size": [
+        515,
+        100
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "LoRA名称",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "模型强度",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "高噪 4 步极速 LoRA（🔴强度 1.0 勿改）",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "Wan_2_2_I2V_A14B_HIGH_lightx2v_4step_lora_260412_rank_64_fp16.safetensors",
+        1
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 12,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        560,
+        1928
+      ],
+      "size": [
+        515,
+        76
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "localized_name": "移位",
+          "name": "shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "高噪校准（shift=5.0 · 🔴勿改）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        5
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 21,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        560,
+        2214
+      ],
+      "size": [
+        515,
+        100
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "localized_name": "LoRA名称",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "模型强度",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "低噪 4 步极速 LoRA（🔴强度 1.0 勿改）",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "Wan_2_2_I2V_A14B_LOW_lightx2v_4step_lora_260412_rank_64_fp16.safetensors",
+        1
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 22,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        560,
+        2380
+      ],
+      "size": [
+        515,
+        76
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "localized_name": "移位",
+          "name": "shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "低噪校准（shift=5.0 · 🔴勿改）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        5
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 60,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        25,
+        1618
+      ],
+      "size": [
+        460,
+        120
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "画风前缀  ·  镜头指令由上方统一添加",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "Hand-drawn animation with clean outlines, consistent colors and soft afternoon light."
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 61,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        558,
+        780
+      ],
+      "size": [
+        516,
+        168
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "②  镜头动作  ·  写接下来发生的事",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "A botanist looks up from an illustrated field guide. A leaf stirs in the breeze. The open book and the windowsill stay in place."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 63,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        558,
+        1014
+      ],
+      "size": [
+        516,
+        100
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "补充负面词  ·  可留空",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#432",
+      "bgcolor": "#542"
+    },
+    {
+      "id": 64,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        25,
+        1804
+      ],
+      "size": [
+        460,
+        224
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "基础负面词  ·  可按画面调整",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "flicker, sudden scene changes, duplicate frames, drifting background, blurred outlines, distorted hands, extra fingers, subtitles, watermark"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 66,
+      "type": "StringConcatenate",
+      "pos": [
+        25,
+        2094
+      ],
+      "size": [
+        460,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "字符串A",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 13
+        },
+        {
+          "localized_name": "字符串B",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 12
+        },
+        {
+          "localized_name": "分隔符",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "自动拼接：全局负向 + 自定义",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 70,
+      "type": "LoadAudio",
+      "pos": [
+        25,
+        1300
+      ],
+      "size": [
+        456,
+        164
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "音频UI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "AUDIOUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "音频",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "配音  ·  无声时忽略",
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "",
+        null
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 72,
+      "type": "LoadImage",
+      "pos": [
+        25,
+        468
+      ],
+      "size": [
+        456,
+        310
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "尾图  ·  仅首尾帧需要",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 73,
+      "type": "LoadVideo",
+      "pos": [
+        25,
+        844
+      ],
+      "size": [
+        456,
+        392
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "文件",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择要上传的文件",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "原视频  ·  续写 / 配音",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 8,
+      "type": "AnimeShotSetup",
+      "title": "①  任务、声音与构图",
+      "flags": {},
+      "mode": 0,
+      "order": 17,
+      "inputs": [
+        {
+          "name": "start",
+          "type": "IMAGE",
+          "localized_name": "首图",
+          "link": 16,
+          "shape": 7
+        },
+        {
+          "name": "end",
+          "type": "IMAGE",
+          "localized_name": "尾图",
+          "link": 17,
+          "shape": 7
+        },
+        {
+          "name": "clip",
+          "type": "VIDEO",
+          "localized_name": "原视频",
+          "link": 18,
+          "shape": 7
+        },
+        {
+          "name": "voice",
+          "type": "AUDIO",
+          "localized_name": "配音",
+          "link": 19,
+          "shape": 7
+        },
+        {
+          "name": "motion",
+          "type": "STRING",
+          "localized_name": "动作",
+          "link": 20,
+          "shape": 7
+        },
+        {
+          "name": "style",
+          "type": "STRING",
+          "localized_name": "画风",
+          "link": 21,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "localized_name": "任务",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "sound",
+          "localized_name": "声音",
+          "type": "COMBO",
+          "widget": {
+            "name": "sound"
+          },
+          "link": null
+        },
+        {
+          "name": "layout",
+          "localized_name": "画幅",
+          "type": "COMBO",
+          "widget": {
+            "name": "layout"
+          },
+          "link": null
+        },
+        {
+          "name": "framing",
+          "localized_name": "比例不同时",
+          "type": "COMBO",
+          "widget": {
+            "name": "framing"
+          },
+          "link": null
+        },
+        {
+          "name": "preset",
+          "localized_name": "时长",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset"
+          },
+          "link": null
+        },
+        {
+          "name": "camera",
+          "localized_name": "镜头",
+          "type": "COMBO",
+          "widget": {
+            "name": "camera"
+          },
+          "link": null
+        },
+        {
+          "name": "preview",
+          "localized_name": "只看预览",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ANIME_SHOT",
+          "localized_name": "镜头",
+          "type": "ANIME_SHOT",
+          "links": [
+            23,
+            34
+          ]
+        },
+        {
+          "name": "STRING",
+          "localized_name": "正向词",
+          "type": "STRING",
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "STRING",
+          "localized_name": "本次设置",
+          "type": "STRING",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeShotSetup"
+      },
+      "widgets_values": [
+        "单图生成",
+        "无声",
+        "自动 · 跟随素材",
+        "保留全图 · 补边",
+        "约 3 秒",
+        "固定",
+        false
+      ],
+      "color": "#37254d",
+      "bgcolor": "#4c2f6b",
+      "pos": [
+        558,
+        92
+      ],
+      "size": [
+        516,
+        622
+      ]
+    },
+    {
+      "id": 74,
+      "type": "PreviewAny",
+      "title": "本次设置  ·  尺寸、时长与配音检查",
+      "flags": {},
+      "mode": 0,
+      "order": 18,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "localized_name": "内容",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "文字",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        1152,
+        680
+      ],
+      "size": [
+        512,
+        178
+      ]
+    },
+    {
+      "id": 100,
+      "type": "MarkdownNote",
+      "pos": [
+        1152,
+        1124
+      ],
+      "size": [
+        512,
+        360
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "08  /  使用提示",
+      "properties": {},
+      "widgets_values": [
+        "## 08 · 先选择任务\n**单图生成**　上传首图即可。**首尾帧生成**　再选尾图。黄色框写动作，镜头从下拉菜单选。\n\n**视频续写**　只上传原片，取末帧生成下一段。用 10 接回原片。\n\n**已有视频配音**　选原视频、配音和「仅配音」或「轻量对口型」。无声会移除原声。预览十字应在嘴唇上，右移、下移用正数。\n\n新镜头最长 77 帧，长台词请分段。只看预览时不写文件。关闭预览后保存到 output/WanVideoKit。"
+      ],
+      "color": "#232b35",
+      "bgcolor": "#313b47"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        2570
+      ],
+      "size": [
+        460,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "正向编码（自动）",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        2726
+      ],
+      "size": [
+        460,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "负向编码（自动）",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 9,
+      "type": "AnimeWanShot",
+      "title": "Wan 2.2  ·  自动选择单图或首尾帧",
+      "flags": {},
+      "mode": 0,
+      "order": 22,
+      "inputs": [
+        {
+          "name": "shot",
+          "type": "ANIME_SHOT",
+          "localized_name": "镜头",
+          "link": 23
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "localized_name": "正向",
+          "link": 25
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "localized_name": "负向",
+          "link": 26
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "localized_name": "VAE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "localized_name": "正向",
+          "type": "CONDITIONING",
+          "links": [
+            28,
+            31
+          ]
+        },
+        {
+          "name": "CONDITIONING",
+          "localized_name": "负向",
+          "type": "CONDITIONING",
+          "links": [
+            29,
+            32
+          ]
+        },
+        {
+          "name": "LATENT",
+          "localized_name": "潜空间",
+          "type": "LATENT",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeWanShot"
+      },
+      "widgets_values": [],
+      "color": "#232b35",
+      "bgcolor": "#313b47",
+      "pos": [
+        560,
+        2522
+      ],
+      "size": [
+        515,
+        152
+      ]
+    },
+    {
+      "id": 30,
+      "type": "KSamplerAdvanced",
+      "pos": [
+        1152,
+        1618
+      ],
+      "size": [
+        512,
+        354
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 28
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 30
+        },
+        {
+          "localized_name": "添加噪波",
+          "name": "add_noise",
+          "type": "COMBO",
+          "widget": {
+            "name": "add_noise"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "随机种",
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "开始步数",
+          "name": "start_at_step",
+          "type": "INT",
+          "widget": {
+            "name": "start_at_step"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "结束步数",
+          "name": "end_at_step",
+          "type": "INT",
+          "widget": {
+            "name": "end_at_step"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "返回剩余噪波",
+          "name": "return_with_leftover_noise",
+          "type": "COMBO",
+          "widget": {
+            "name": "return_with_leftover_noise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "1段高噪采样（0→3步 稳脸6步版 · 🟡只可换种子）",
+      "properties": {
+        "Node name for S&R": "KSamplerAdvanced"
+      },
+      "widgets_values": [
+        "enable",
+        43,
+        "randomize",
+        6,
+        1,
+        "euler",
+        "simple",
+        0,
+        3,
+        "enable"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 31,
+      "type": "KSamplerAdvanced",
+      "pos": [
+        1152,
+        2038
+      ],
+      "size": [
+        512,
+        354
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 31
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 32
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "localized_name": "添加噪波",
+          "name": "add_noise",
+          "type": "COMBO",
+          "widget": {
+            "name": "add_noise"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "随机种",
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "开始步数",
+          "name": "start_at_step",
+          "type": "INT",
+          "widget": {
+            "name": "start_at_step"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "结束步数",
+          "name": "end_at_step",
+          "type": "INT",
+          "widget": {
+            "name": "end_at_step"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "返回剩余噪波",
+          "name": "return_with_leftover_noise",
+          "type": "COMBO",
+          "widget": {
+            "name": "return_with_leftover_noise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "2段低噪细化（3→6步 防闪眼 · 🔴勿改）",
+      "properties": {
+        "Node name for S&R": "KSamplerAdvanced"
+      },
+      "widgets_values": [
+        "disable",
+        0,
+        "fixed",
+        6,
+        1,
+        "euler",
+        "simple",
+        3,
+        10000,
+        "disable"
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 40,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        1152,
+        2458
+      ],
+      "size": [
+        512,
+        152
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        },
+        {
+          "localized_name": "分块尺寸",
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "重叠",
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间尺寸",
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间重叠",
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "title": "无闪烁视频解码（🔴tile=576 不切脸 + temporal_size=128 勿改！）",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        576,
+        64,
+        128,
+        8
+      ],
+      "color": "#322",
+      "bgcolor": "#4a2b2b"
+    },
+    {
+      "id": 71,
+      "type": "AnimeShotFinish",
+      "title": "口型微调  ·  仅轻量对口型时使用",
+      "flags": {},
+      "mode": 0,
+      "order": 26,
+      "inputs": [
+        {
+          "name": "shot",
+          "type": "ANIME_SHOT",
+          "localized_name": "镜头",
+          "link": 34
+        },
+        {
+          "name": "generated",
+          "type": "IMAGE",
+          "localized_name": "新画面",
+          "link": 33,
+          "shape": 7
+        },
+        {
+          "name": "mouth_style",
+          "localized_name": "嘴型风格",
+          "type": "COMBO",
+          "widget": {
+            "name": "mouth_style"
+          },
+          "link": null
+        },
+        {
+          "name": "mouth_size",
+          "localized_name": "大小",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mouth_size"
+          },
+          "link": null
+        },
+        {
+          "name": "mouth_x_offset",
+          "localized_name": "左右偏移",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mouth_x_offset"
+          },
+          "link": null
+        },
+        {
+          "name": "mouth_y_offset",
+          "localized_name": "上下偏移",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mouth_y_offset"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "localized_name": "画面",
+          "type": "IMAGE",
+          "links": [
+            35
+          ]
+        },
+        {
+          "name": "AUDIO",
+          "localized_name": "声音",
+          "type": "AUDIO",
+          "links": [
+            36
+          ]
+        },
+        {
+          "name": "FLOAT",
+          "localized_name": "帧率",
+          "type": "FLOAT",
+          "links": [
+            37
+          ]
+        },
+        {
+          "name": "STRING",
+          "localized_name": "处理说明",
+          "type": "STRING",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeShotFinish"
+      },
+      "widgets_values": [
+        "shy_cute",
+        1.0,
+        0.0,
+        0.0
+      ],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        558,
+        1180
+      ],
+      "size": [
+        516,
+        304
+      ]
+    },
+    {
+      "id": 75,
+      "type": "PreviewAny",
+      "title": "口型与声音  ·  执行结果",
+      "flags": {},
+      "mode": 0,
+      "order": 27,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "localized_name": "内容",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "文字",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        1152,
+        926
+      ],
+      "size": [
+        512,
+        130
+      ]
+    },
+    {
+      "id": 41,
+      "type": "CreateVideo",
+      "pos": [
+        1152,
+        2676
+      ],
+      "size": [
+        512,
+        190
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 35
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 36
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 37
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "chroma_subsampling",
+          "name": "chroma_subsampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "chroma_subsampling"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "合成视频  ·  自动跟随帧率和声音",
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        16,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ]
+    },
+    {
+      "id": 42,
+      "type": "SaveVideo",
+      "pos": [
+        1152,
+        92
+      ],
+      "size": [
+        512,
+        520
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 15
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "格式",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编解码器",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "encoding",
+          "name": "format.codec.encoding",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec.encoding"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编码器",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "title": "③  成品预览  ·  MP4 自动保存",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "WanVideoKit/Shot",
+        "mp4",
+        "h264",
+        "auto",
+        "auto"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      11,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      12,
+      0,
+      30,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      2,
+      0,
+      21,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      21,
+      0,
+      22,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      22,
+      0,
+      31,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      3,
+      0,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      3,
+      0,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      4,
+      0,
+      40,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      30,
+      0,
+      31,
+      3,
+      "LATENT"
+    ],
+    [
+      11,
+      31,
+      0,
+      40,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      63,
+      0,
+      66,
+      1,
+      "STRING"
+    ],
+    [
+      13,
+      64,
+      0,
+      66,
+      0,
+      "STRING"
+    ],
+    [
+      14,
+      66,
+      0,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      15,
+      41,
+      0,
+      42,
+      0,
+      "VIDEO"
+    ],
+    [
+      16,
+      7,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      72,
+      0,
+      8,
+      1,
+      "IMAGE"
+    ],
+    [
+      18,
+      73,
+      0,
+      8,
+      2,
+      "VIDEO"
+    ],
+    [
+      19,
+      70,
+      0,
+      8,
+      3,
+      "AUDIO"
+    ],
+    [
+      20,
+      61,
+      0,
+      8,
+      4,
+      "STRING"
+    ],
+    [
+      21,
+      60,
+      0,
+      8,
+      5,
+      "STRING"
+    ],
+    [
+      22,
+      8,
+      1,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      23,
+      8,
+      0,
+      9,
+      0,
+      "ANIME_SHOT"
+    ],
+    [
+      24,
+      8,
+      2,
+      74,
+      0,
+      "STRING"
+    ],
+    [
+      25,
+      5,
+      0,
+      9,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      6,
+      0,
+      9,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      4,
+      0,
+      9,
+      3,
+      "VAE"
+    ],
+    [
+      28,
+      9,
+      0,
+      30,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      29,
+      9,
+      1,
+      30,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      9,
+      2,
+      30,
+      3,
+      "LATENT"
+    ],
+    [
+      31,
+      9,
+      0,
+      31,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      32,
+      9,
+      1,
+      31,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      40,
+      0,
+      71,
+      1,
+      "IMAGE"
+    ],
+    [
+      34,
+      8,
+      0,
+      71,
+      0,
+      "ANIME_SHOT"
+    ],
+    [
+      35,
+      71,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      36,
+      71,
+      1,
+      41,
+      1,
+      "AUDIO"
+    ],
+    [
+      37,
+      71,
+      2,
+      41,
+      2,
+      "FLOAT"
+    ],
+    [
+      38,
+      71,
+      3,
+      75,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "素材   /   只换当前任务需要的文件",
+      "bounding": [
+        0,
+        0,
+        508,
+        1500
+      ],
+      "color": "#3b7362",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "08   /   图生视频与配音",
+      "bounding": [
+        532,
+        0,
+        568,
+        1500
+      ],
+      "color": "#735990",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "输出   /   预览与保存",
+      "bounding": [
+        1126,
+        0,
+        566,
+        1500
+      ],
+      "color": "#406986",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "高级   /   提示词与编码",
+      "bounding": [
+        0,
+        1526,
+        508,
+        1380
+      ],
+      "color": "#65504b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Wan 2.2   /   14B 双模型",
+      "bounding": [
+        532,
+        1526,
+        568,
+        1380
+      ],
+      "color": "#566277",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "高级   /   高低噪采样和解码",
+      "bounding": [
+        1126,
+        1526,
+        566,
+        1380
+      ],
+      "color": "#566277",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        128,
+        134
+      ]
+    }
+  },
+  "version": 0.4
+}

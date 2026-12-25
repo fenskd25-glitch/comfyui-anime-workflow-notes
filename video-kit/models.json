@@ -1,0 +1,51 @@
+[
+  {
+    "path": "models/unet/Wan2.2-I2V-A14B-HighNoise-Q3_K_S.gguf",
+    "size": 6515012096,
+    "sha256": "2708962c357537c9f517fa49edd8397f3024057b059c3e8df827c774271e1161",
+    "source": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF",
+    "url": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/6c6717459277b9cd1f72579d78a0fd62a79e57dc/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q3_K_S.gguf"
+  },
+  {
+    "path": "models/unet/Wan2.2-I2V-A14B-LowNoise-Q3_K_S.gguf",
+    "size": 6515012096,
+    "sha256": "3352289be6021c783df4716686fb3bb8ec09bf8e1230350145294c78d1ce55b0",
+    "source": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF",
+    "url": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/6c6717459277b9cd1f72579d78a0fd62a79e57dc/LowNoise/Wan2.2-I2V-A14B-LowNoise-Q3_K_S.gguf"
+  },
+  {
+    "path": "models/text_encoders/umt5-xxl-encoder-Q4_K_M.gguf",
+    "size": 3655145312,
+    "sha256": "17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40",
+    "source": "https://huggingface.co/city96/umt5-xxl-encoder-gguf",
+    "url": "https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7/umt5-xxl-encoder-Q4_K_M.gguf"
+  },
+  {
+    "path": "models/vae/wan_2.1_vae.safetensors",
+    "size": 253815318,
+    "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+    "source": "https://huggingface.co/Comfy-Org/Wan-2.2",
+    "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan_2.1_vae.safetensors"
+  },
+  {
+    "path": "models/loras/Wan_2_2_I2V_A14B_HIGH_lightx2v_4step_lora_260412_rank_64_fp16.safetensors",
+    "size": 630695648,
+    "sha256": "8e0a86e765ade42a1deca52eb7411348254a019147be8c4eed88c7ad465d3399",
+    "source": "https://huggingface.co/Kijai/WanVideo_comfy",
+    "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/8260d429d19fd7a72304cad059160b95d843913f/LoRAs/Wan22_Lightx2v/Wan_2_2_I2V_A14B_HIGH_lightx2v_4step_lora_260412_rank_64_fp16.safetensors"
+  },
+  {
+    "path": "models/loras/Wan_2_2_I2V_A14B_LOW_lightx2v_4step_lora_260412_rank_64_fp16.safetensors",
+    "size": 630695648,
+    "sha256": "09e10abd98460b66439bd77ea671e94c10fdc8251e0b986aa196d1904e3cc583",
+    "source": "https://huggingface.co/Kijai/WanVideo_comfy",
+    "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/8260d429d19fd7a72304cad059160b95d843913f/LoRAs/Wan22_Lightx2v/Wan_2_2_I2V_A14B_LOW_lightx2v_4step_lora_260412_rank_64_fp16.safetensors"
+  },
+  {
+    "path": "custom_nodes/ComfyUI-AnimeLipSync/models/anime_face_detect.onnx",
+    "size": 44583229,
+    "sha256": "403b5bc93b6ff789b7d183418df4a1364049bac00c24acd927604a7ff6891483",
+    "source": "https://huggingface.co/deepghs/anime_face_detection",
+    "url": "https://huggingface.co/deepghs/anime_face_detection/resolve/784dc4c0bb692351ddcdbe6131a050b17d3025d5/face_detect_v1.4_s/model.onnx"
+  }
+]

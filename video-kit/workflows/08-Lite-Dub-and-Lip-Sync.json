@@ -1,0 +1,739 @@
+{
+  "id": "d0b1fce1-d624-561a-9e43-53b061fac6e2",
+  "revision": 0,
+  "last_node_id": 100,
+  "last_link_id": 38,
+  "nodes": [
+    {
+      "id": 70,
+      "type": "LoadAudio",
+      "pos": [
+        25,
+        688
+      ],
+      "size": [
+        456,
+        192
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "音频UI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "AUDIOUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "音频",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "配音  ·  无声时忽略",
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "",
+        null
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 73,
+      "type": "LoadVideo",
+      "pos": [
+        25,
+        92
+      ],
+      "size": [
+        456,
+        524
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "文件",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择要上传的文件",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "原视频  ·  选择要配音的片段",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 8,
+      "type": "AnimeDubSetup",
+      "title": "①  声音与预览  ·  轻量版",
+      "flags": {},
+      "mode": 0,
+      "order": 2,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "VIDEO",
+          "localized_name": "原视频",
+          "link": 18,
+          "shape": 7
+        },
+        {
+          "name": "voice",
+          "type": "AUDIO",
+          "localized_name": "配音",
+          "link": 19,
+          "shape": 7
+        },
+        {
+          "name": "sound",
+          "localized_name": "声音",
+          "type": "COMBO",
+          "widget": {
+            "name": "sound"
+          },
+          "link": null
+        },
+        {
+          "name": "preview",
+          "localized_name": "只看预览",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ANIME_SHOT",
+          "localized_name": "镜头",
+          "type": "ANIME_SHOT",
+          "links": [
+            34
+          ]
+        },
+        {
+          "name": "STRING",
+          "localized_name": "正向词",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "STRING",
+          "localized_name": "本次设置",
+          "type": "STRING",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeDubSetup"
+      },
+      "widgets_values": [
+        "轻量对口型",
+        false
+      ],
+      "color": "#37254d",
+      "bgcolor": "#4c2f6b",
+      "pos": [
+        558,
+        92
+      ],
+      "size": [
+        516,
+        570
+      ]
+    },
+    {
+      "id": 74,
+      "type": "PreviewAny",
+      "title": "本次设置  ·  尺寸、时长与配音检查",
+      "flags": {},
+      "mode": 0,
+      "order": 3,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "localized_name": "内容",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "文字",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        1152,
+        680
+      ],
+      "size": [
+        512,
+        178
+      ]
+    },
+    {
+      "id": 100,
+      "type": "MarkdownNote",
+      "pos": [
+        1152,
+        1124
+      ],
+      "size": [
+        512,
+        360
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "08  /  使用提示",
+      "properties": {},
+      "widgets_values": [
+        "## 08 · 给已有视频配音\n先上传原片和配音。「仅配音」替换原声。「轻量对口型」还会根据声音改变嘴部开合。「无声」会移除原声。\n\n预览十字应在嘴唇上，右移和下移填正数。按像素调整偏移和嘴型大小。关掉预览才会保存到 output/WanVideoKit。\n\n配音不能长于原片。需要从图片生成新镜头时用完整版。"
+      ],
+      "color": "#232b35",
+      "bgcolor": "#313b47"
+    },
+    {
+      "id": 71,
+      "type": "AnimeShotFinish",
+      "title": "口型微调  ·  仅轻量对口型时使用",
+      "flags": {},
+      "mode": 0,
+      "order": 5,
+      "inputs": [
+        {
+          "name": "shot",
+          "type": "ANIME_SHOT",
+          "localized_name": "镜头",
+          "link": 34
+        },
+        {
+          "name": "generated",
+          "type": "IMAGE",
+          "localized_name": "新画面",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "mouth_style",
+          "localized_name": "嘴型风格",
+          "type": "COMBO",
+          "widget": {
+            "name": "mouth_style"
+          },
+          "link": null
+        },
+        {
+          "name": "mouth_size",
+          "localized_name": "大小",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mouth_size"
+          },
+          "link": null
+        },
+        {
+          "name": "mouth_x_offset",
+          "localized_name": "左右偏移",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mouth_x_offset"
+          },
+          "link": null
+        },
+        {
+          "name": "mouth_y_offset",
+          "localized_name": "上下偏移",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mouth_y_offset"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "localized_name": "画面",
+          "type": "IMAGE",
+          "links": [
+            35
+          ]
+        },
+        {
+          "name": "AUDIO",
+          "localized_name": "声音",
+          "type": "AUDIO",
+          "links": [
+            36
+          ]
+        },
+        {
+          "name": "FLOAT",
+          "localized_name": "帧率",
+          "type": "FLOAT",
+          "links": [
+            37
+          ]
+        },
+        {
+          "name": "STRING",
+          "localized_name": "处理说明",
+          "type": "STRING",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeShotFinish"
+      },
+      "widgets_values": [
+        "shy_cute",
+        1.0,
+        0.0,
+        0.0
+      ],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        558,
+        744
+      ],
+      "size": [
+        516,
+        322
+      ]
+    },
+    {
+      "id": 75,
+      "type": "PreviewAny",
+      "title": "口型与声音  ·  执行结果",
+      "flags": {},
+      "mode": 0,
+      "order": 6,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "localized_name": "内容",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "文字",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        1152,
+        926
+      ],
+      "size": [
+        512,
+        130
+      ]
+    },
+    {
+      "id": 41,
+      "type": "CreateVideo",
+      "pos": [
+        558,
+        1140
+      ],
+      "size": [
+        516,
+        226
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 35
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 36
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 37
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "chroma_subsampling",
+          "name": "chroma_subsampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "chroma_subsampling"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "合成视频  ·  自动跟随帧率和声音",
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        16,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ]
+    },
+    {
+      "id": 42,
+      "type": "SaveVideo",
+      "pos": [
+        1152,
+        92
+      ],
+      "size": [
+        512,
+        520
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 15
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "格式",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编解码器",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "encoding",
+          "name": "format.codec.encoding",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec.encoding"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编码器",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "title": "③  成品预览  ·  MP4 自动保存",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "WanVideoKit/Shot",
+        "mp4",
+        "h264",
+        "auto",
+        "auto"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [
+      15,
+      41,
+      0,
+      42,
+      0,
+      "VIDEO"
+    ],
+    [
+      18,
+      73,
+      0,
+      8,
+      0,
+      "VIDEO"
+    ],
+    [
+      19,
+      70,
+      0,
+      8,
+      1,
+      "AUDIO"
+    ],
+    [
+      24,
+      8,
+      2,
+      74,
+      0,
+      "STRING"
+    ],
+    [
+      34,
+      8,
+      0,
+      71,
+      0,
+      "ANIME_SHOT"
+    ],
+    [
+      35,
+      71,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      36,
+      71,
+      1,
+      41,
+      1,
+      "AUDIO"
+    ],
+    [
+      37,
+      71,
+      2,
+      41,
+      2,
+      "FLOAT"
+    ],
+    [
+      38,
+      71,
+      3,
+      75,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "素材  /  上传自己的文件",
+      "bounding": [
+        0,
+        0,
+        508,
+        1500
+      ],
+      "color": "#3b7362",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "08  /  轻量配音与对口型",
+      "bounding": [
+        532,
+        0,
+        568,
+        1500
+      ],
+      "color": "#735990",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "输出   /   预览与保存",
+      "bounding": [
+        1126,
+        0,
+        566,
+        1500
+      ],
+      "color": "#406986",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        128,
+        134
+      ]
+    }
+  },
+  "version": 0.4
+}

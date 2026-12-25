@@ -1,0 +1,749 @@
+{
+  "id": "ab0a3ea4-ce22-56bc-970c-5bb4e707d6ae",
+  "revision": 0,
+  "last_node_id": 100,
+  "last_link_id": 40,
+  "nodes": [
+    {
+      "id": 10,
+      "type": "LoadVideo",
+      "pos": [
+        25,
+        92
+      ],
+      "size": [
+        456,
+        416
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "文件",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择要上传的文件",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "A  ·  前一段视频",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 11,
+      "type": "LoadVideo",
+      "pos": [
+        25,
+        582
+      ],
+      "size": [
+        456,
+        416
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "文件",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择要上传的文件",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "title": "B  ·  后一段视频",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 30,
+      "type": "AnimeCutSetup",
+      "title": "①  衔接方式  ·  轻量版",
+      "flags": {},
+      "mode": 0,
+      "order": 2,
+      "inputs": [
+        {
+          "name": "clip_a",
+          "type": "VIDEO",
+          "localized_name": "视频 A",
+          "link": 26
+        },
+        {
+          "name": "clip_b",
+          "type": "VIDEO",
+          "localized_name": "视频 B",
+          "link": 27
+        },
+        {
+          "name": "rate",
+          "localized_name": "输出帧率",
+          "type": "COMBO",
+          "widget": {
+            "name": "rate"
+          },
+          "link": null
+        },
+        {
+          "name": "framing",
+          "localized_name": "对齐 B",
+          "type": "COMBO",
+          "widget": {
+            "name": "framing"
+          },
+          "link": null
+        },
+        {
+          "name": "preview",
+          "localized_name": "只看预览",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        },
+        {
+          "name": "transition",
+          "localized_name": "衔接方式",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "transition"
+          },
+          "link": null
+        },
+        {
+          "name": "transition.dedup",
+          "localized_name": "确认首尾重复",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "transition.dedup"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ANIME_JOIN",
+          "localized_name": "拼接方案",
+          "type": "ANIME_JOIN",
+          "links": [
+            28
+          ]
+        },
+        {
+          "name": "IMAGE",
+          "localized_name": "A 末帧",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "localized_name": "B 首帧",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "localized_name": "宽",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "localized_name": "高",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "localized_name": "帧数",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "STRING",
+          "localized_name": "过渡动作",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "STRING",
+          "localized_name": "接缝信息",
+          "type": "STRING",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeCutSetup"
+      },
+      "widgets_values": [
+        "跟随 A",
+        "保留全图 · 补边",
+        false,
+        "直接拼接",
+        false
+      ],
+      "color": "#37254d",
+      "bgcolor": "#4c2f6b",
+      "pos": [
+        558,
+        92
+      ],
+      "size": [
+        516,
+        580
+      ]
+    },
+    {
+      "id": 80,
+      "type": "PreviewAny",
+      "title": "②  片段与接缝时间  ·  运行后显示",
+      "flags": {},
+      "mode": 0,
+      "order": 3,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "localized_name": "内容",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "文字",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        558,
+        742
+      ],
+      "size": [
+        516,
+        256
+      ]
+    },
+    {
+      "id": 100,
+      "type": "MarkdownNote",
+      "pos": [
+        25,
+        1100
+      ],
+      "size": [
+        456,
+        434
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "10  /  使用提示",
+      "properties": {},
+      "widgets_values": [
+        "## 10 · 两段视频衔接\n**直接拼接**　适合对白或连续镜头。仅在 A 的末帧与 B 的首帧重复时去掉一帧。\n\n**淡入淡出**　两个画面和音轨同时交叠，时长会缩短。\n\n预览中左侧为 A 末帧，右侧为 B 首帧。确认 B 的声音起点后关闭预览再运行。新片保存到 output/WanVideoKit。AI 补帧请用完整版。"
+      ],
+      "color": "#232b35",
+      "bgcolor": "#313b47"
+    },
+    {
+      "id": 60,
+      "type": "AnimeJoinFinish",
+      "title": "音画合成  ·  按实际帧数对齐",
+      "flags": {},
+      "mode": 0,
+      "order": 5,
+      "inputs": [
+        {
+          "name": "edit",
+          "type": "ANIME_JOIN",
+          "localized_name": "拼接方案",
+          "link": 28
+        },
+        {
+          "name": "bridge",
+          "type": "IMAGE",
+          "localized_name": "过渡片段",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "localized_name": "画面",
+          "type": "IMAGE",
+          "links": [
+            37
+          ]
+        },
+        {
+          "name": "AUDIO",
+          "localized_name": "声音",
+          "type": "AUDIO",
+          "links": [
+            38
+          ]
+        },
+        {
+          "name": "FLOAT",
+          "localized_name": "帧率",
+          "type": "FLOAT",
+          "links": [
+            39
+          ]
+        },
+        {
+          "name": "STRING",
+          "localized_name": "声音说明",
+          "type": "STRING",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeJoinFinish"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        558,
+        1314
+      ],
+      "size": [
+        516,
+        152
+      ]
+    },
+    {
+      "id": 81,
+      "type": "PreviewAny",
+      "title": "音轨与预览状态",
+      "flags": {},
+      "mode": 0,
+      "order": 6,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "localized_name": "内容",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "文字",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#204051",
+      "bgcolor": "#265773",
+      "pos": [
+        1152,
+        778
+      ],
+      "size": [
+        512,
+        220
+      ]
+    },
+    {
+      "id": 65,
+      "type": "CreateVideo",
+      "pos": [
+        1152,
+        1100
+      ],
+      "size": [
+        512,
+        202
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 37
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 38
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 39
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "chroma_subsampling",
+          "name": "chroma_subsampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "chroma_subsampling"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "输出  ·  自动跟随接缝和帧率",
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        16,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 66,
+      "type": "SaveVideo",
+      "pos": [
+        1152,
+        92
+      ],
+      "size": [
+        512,
+        616
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 25
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "格式",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编解码器",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "encoding",
+          "name": "format.codec.encoding",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec.encoding"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编码器",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "title": "③  成品预览  ·  MP4 自动保存",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "WanVideoKit/Join",
+        "mp4",
+        "h264",
+        "auto",
+        "auto"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [
+      25,
+      65,
+      0,
+      66,
+      0,
+      "VIDEO"
+    ],
+    [
+      26,
+      10,
+      0,
+      30,
+      0,
+      "VIDEO"
+    ],
+    [
+      27,
+      11,
+      0,
+      30,
+      1,
+      "VIDEO"
+    ],
+    [
+      28,
+      30,
+      0,
+      60,
+      0,
+      "ANIME_JOIN"
+    ],
+    [
+      35,
+      30,
+      7,
+      80,
+      0,
+      "STRING"
+    ],
+    [
+      37,
+      60,
+      0,
+      65,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      60,
+      1,
+      65,
+      1,
+      "AUDIO"
+    ],
+    [
+      39,
+      60,
+      2,
+      65,
+      2,
+      "FLOAT"
+    ],
+    [
+      40,
+      60,
+      3,
+      81,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "素材  /  上传自己的文件",
+      "bounding": [
+        0,
+        0,
+        508,
+        1560
+      ],
+      "color": "#3b7362",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "10  /  轻量拼接与淡入淡出",
+      "bounding": [
+        532,
+        0,
+        568,
+        1560
+      ],
+      "color": "#735990",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "输出   /   预览与保存",
+      "bounding": [
+        1126,
+        0,
+        566,
+        1560
+      ],
+      "color": "#406986",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        128,
+        134
+      ]
+    }
+  },
+  "version": 0.4
+}
