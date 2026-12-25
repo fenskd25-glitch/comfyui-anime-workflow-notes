@@ -1,4 +1,21 @@
-# ComfyUI 动漫工作流实测笔记
+# ComfyUI 动漫生图工作流与实测笔记
+
+**[下载 Anima 生图工具包 ZIP](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest/download/anima-image-kit.zip)**　·　[安装说明](image-kit/README.md)　·　[AI 助手安装指南](image-kit/AGENTS.md)　·　[版本记录](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases)
+
+| 入口 | 能做什么 |
+| --- | --- |
+| **06 文生图** | 标准和 2K 精修一键切换，共用人物、动作和穿搭设置 |
+| **09 图生图** | 剧情延展或更换人物，支持人物自动蒙版、原衣识别、保留衣服、改色、分别指定两侧袖长 |
+
+**自己安装**　已有 Windows 便携版 ComfyUI 时，完整解压，把便携版文件夹拖到 `Install-Windows.cmd` 上。阅读模型许可后选 1 补齐缺项，或选 2 只复制文件。重启后在工作流列表打开 `AnimaKit → 06`。模型不随包分发，全部缺少时需另下载约 6.39 GB。
+
+**让 AI 助手安装**　复制下面一句给能操作本机文件的助手。
+
+> 请从 https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest 下载 anima-image-kit.zip，核对发布页 SHA-256，按包内 AGENTS.md 为我现有的 ComfyUI 安装 06 和 09。先检查并复用已有模型，报告缺项和下载量。未经我同意不要下载模型、安装依赖或重启，不要覆盖已有文件。安装后核对节点和工作流，区分已安装与已实际出图。
+
+**English** · Download the ZIP above for two ready-to-import ComfyUI workflows, their custom nodes, a portable Windows launcher and a Python installer. Read the [setup guide](image-kit/README.md) before downloading model weights.
+
+## 实测笔记
 
 一张伏案写字的插画，经姿势识别再送进图生图，变成了坐在床上抱膝看镜头。我们沿着提示词、重绘蒙版和合成结果逐步排查，最后又在手腕上发现一小截没换色的旧袖口。
 
@@ -41,7 +58,7 @@ python examples/check_edit.py before.png after.png allowed.png
 - **做过实测**　单张写字图的 CPU 标签分数、姿态描述、Anima 换人和袖口修正。姿势回归包括 5 张测试图和 7 个旧样例，含预期拒识与部分识别。
 - **检查过成片**　[七组音画衔接](docs/video.md#从成片反查第二段的起点)覆盖直接拼接、去重、叠化、AI 过渡、混合帧率和无声片段。另有一次低头侧脸的轻量口型与原生 S2V 对照。
 - **结论边界**　同一构图的五组局部像素数据不能推算其他场景的成功率。声音相关系数只能帮助定位音轨，嘴型需要逐帧看。
-- **公开内容**　经验、必要的参数和独立教学示例。示例无需原项目，仓库不含原图、生成成品、权重或可直接导入的完整工作流。
+- **公开内容**　公开的 06、09 工作流使用全新示例，配套节点和安装器位于 [image-kit](image-kit)。仓库不含个人素材、成品、模型权重或运行日志。视频部分提供实测笔记和教学示例。
 
 欢迎在 [Issues](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/issues) 里贴复现条件。提供裁切情况、关键标签分数、蒙版范围或输入输出帧率，通常就足以开始定位。请只分享自己有权公开的素材。
 

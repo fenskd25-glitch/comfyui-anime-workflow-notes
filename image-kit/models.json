@@ -1,0 +1,61 @@
+[
+  {
+    "path": "diffusion_models/anima-aesthetic-v1.1.safetensors",
+    "size": 4182230656,
+    "sha256": "3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082",
+    "source": "https://huggingface.co/circlestone-labs/Anima",
+    "url": "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/diffusion_models/anima-aesthetic-v1.1.safetensors"
+  },
+  {
+    "path": "text_encoders/qwen_3_06b_base.safetensors",
+    "size": 1192135096,
+    "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+    "source": "https://huggingface.co/circlestone-labs/Anima",
+    "url": "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/text_encoders/qwen_3_06b_base.safetensors"
+  },
+  {
+    "path": "vae/qwen_image_vae.safetensors",
+    "size": 253806246,
+    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+    "source": "https://huggingface.co/circlestone-labs/Anima",
+    "url": "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/vae/qwen_image_vae.safetensors"
+  },
+  {
+    "path": "upscale_models/4x-UltraSharp.safetensors",
+    "size": 66864028,
+    "sha256": "36a340b5509b699d2c06cb445ddc1d3d39199ac734d889ed6d7915f60e05bcbc",
+    "source": "https://huggingface.co/Kim2091/UltraSharp",
+    "url": "https://huggingface.co/Kim2091/UltraSharp/resolve/920fe218c211f831b43cb30327f203e2b59f5dab/4x-UltraSharp.safetensors"
+  },
+  {
+    "path": "background_removal/isnetis.onnx",
+    "size": 176069933,
+    "sha256": "f15622d853e8260172812b657053460e20806f04b9e05147d49af7bed31a6e99",
+    "source": "https://huggingface.co/skytnt/anime-seg",
+    "url": "https://huggingface.co/skytnt/anime-seg/resolve/493cb60893f47441b26ec4fb9a306bce9e342982/isnetis.onnx"
+  },
+  {
+    "path": "detection/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx",
+    "size": 54330655,
+    "sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "source": "https://huggingface.co/Tau-J/RTMPose",
+    "url": "https://huggingface.co/Tau-J/RTMPose/resolve/cd4d7095f5cfc9cfc4f46289bee91ea4a1e1d9fd/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip",
+    "archive_size": 50799818,
+    "archive_sha256": "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741",
+    "member": "end2end.onnx"
+  },
+  {
+    "path": "wd-swinv2-tagger-v3/model.onnx",
+    "size": 467460978,
+    "sha256": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "source": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3",
+    "url": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3/resolve/627aef95638667ddcaa3ac8ae625e88ea5b02f51/model.onnx"
+  },
+  {
+    "path": "wd-swinv2-tagger-v3/selected_tags.csv",
+    "size": 308468,
+    "sha256": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217",
+    "source": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3",
+    "url": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3/resolve/627aef95638667ddcaa3ac8ae625e88ea5b02f51/selected_tags.csv"
+  }
+]

@@ -1,0 +1,2976 @@
+{
+  "last_node_id": 162,
+  "last_link_id": 53,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        28,
+        1085
+      ],
+      "size": [
+        380,
+        87
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11,
+            24,
+            32
+          ]
+        }
+      ],
+      "title": "Anima · 主模型",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "anima-aesthetic-v1.1.safetensors",
+        "fp8_e4m3fn"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        28,
+        1725
+      ],
+      "size": [
+        380,
+        112
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2,
+            3
+          ]
+        }
+      ],
+      "title": "Qwen3  ·  文本编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        28,
+        1910
+      ],
+      "size": [
+        380,
+        72
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8,
+            23,
+            30,
+            34
+          ]
+        }
+      ],
+      "title": "Qwen-Image  ·  VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        30,
+        241
+      ],
+      "size": [
+        516,
+        174
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            12,
+            25
+          ]
+        }
+      ],
+      "title": "① 人物  ·  两档共用",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "one adult botanical illustrator, chestnut brown hair in a loose braid, hazel eyes, fully clothed"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 31,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        30,
+        482
+      ],
+      "size": [
+        516,
+        209
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "② 动作、表情和场景  ·  穿搭可在右侧指定",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "seated on a wooden chair at a worktable in a greenhouse, side profile, looking down at an open sketchbook, drawing a fern with a pencil, the other hand resting flat on the paper, potted plants in the background"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 32,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        505,
+        1300
+      ],
+      "size": [
+        432,
+        117
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "两档共用  ·  画质后缀",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "hand-painted anime illustration, delicate linework, diffuse morning sunlight through glass, soft shadows"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 33,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        30,
+        755
+      ],
+      "size": [
+        516,
+        99
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "③ 补充负面词  ·  可留空",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#432",
+      "bgcolor": "#542"
+    },
+    {
+      "id": 34,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        505,
+        1518
+      ],
+      "size": [
+        432,
+        169
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "标准  ·  固定负面底词",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "low quality, blurry, low resolution, watermark, text, logo, bad anatomy, malformed hands, fused fingers, extra fingers, extra arms, extra legs, duplicated person"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 6,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1360,
+        1085
+      ],
+      "size": [
+        265,
+        118
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "批量大小",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "标准  ·  初始画幅",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1536,
+        1
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 100,
+      "type": "MarkdownNote",
+      "pos": [
+        1782,
+        93
+      ],
+      "size": [
+        340,
+        761
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明  ·  06 / 07",
+      "properties": {},
+      "widgets_values": [
+        "## 06 · 从文字画一张图\n\n1. 左上角关闭精修，先用标准档试画。打开后输出 1344 × 2016。\n2. 绿色填人物，黄色填动作和场景。服装可单独设置。\n3. 点运行，只保存选中的分支。\n4. 想接着改图，把成图交给 09 的原图节点。"
+      ],
+      "color": "#233",
+      "bgcolor": "#2a3b47"
+    },
+    {
+      "id": 106,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1360,
+        1620
+      ],
+      "size": [
+        265,
+        118
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "批量大小",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "2K  ·  初始画幅",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        896,
+        1344,
+        1
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 134,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        505,
+        1785
+      ],
+      "size": [
+        432,
+        169
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "title": "2K  ·  固定负面底词",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "low quality, blurry, low resolution, watermark, text, logo, bad anatomy, malformed hands, fused fingers, extra fingers, extra arms, extra legs, duplicated person, oversharpening, halos, tiling artifacts"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 10,
+      "type": "UpscaleModelLoader",
+      "title": "超分模型  ·  4x-UltraSharp",
+      "pos": [
+        2420,
+        1620
+      ],
+      "size": [
+        286,
+        77
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "4x-UltraSharp.safetensors"
+      ]
+    },
+    {
+      "id": 70,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        30,
+        93
+      ],
+      "size": [
+        516,
+        83
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null,
+          "label": "2K 精修"
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "布尔",
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            39,
+            43,
+            47,
+            51
+          ]
+        }
+      ],
+      "title": "2K 精修   ·   关 = 标准   /   开 = 2K",
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#324",
+      "bgcolor": "#4c2f6b"
+    },
+    {
+      "id": 75,
+      "type": "PrimitiveString",
+      "pos": [
+        2420,
+        1095
+      ],
+      "size": [
+        300,
+        72
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "title": "标准 · 保存前缀",
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "AnimaKit/Standard"
+      ],
+      "color": "#233",
+      "bgcolor": "#344"
+    },
+    {
+      "id": 76,
+      "type": "PrimitiveString",
+      "pos": [
+        2420,
+        1270
+      ],
+      "size": [
+        300,
+        72
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "值",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "title": "2K · 保存前缀",
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "AnimaKit/Refined"
+      ],
+      "color": "#233",
+      "bgcolor": "#344"
+    },
+    {
+      "id": 101,
+      "type": "MarkdownNote",
+      "pos": [
+        30,
+        2140
+      ],
+      "size": [
+        1390,
+        550
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "穿搭复用与尺寸说明",
+      "properties": {},
+      "widgets_values": [
+        "## 同一套穿搭用于两张工作流\n\n在服装设计节点点「保存这套穿搭」，然后在同一浏览器、同一站点打开 09。选择「更换人物」，再点「套用共用穿搭」。\n\n## Quality switch\n\nOff renders 1024 × 1536. On uses the upscaler and a second pass for 1344 × 2016. Both modes share the subject and scene. The workflow selects the matching negative prompt and save path."
+      ],
+      "color": "#233",
+      "bgcolor": "#2a3b47"
+    },
+    {
+      "id": 35,
+      "type": "StringConcatenate",
+      "pos": [
+        505,
+        1085
+      ],
+      "size": [
+        262,
+        128
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "字符串A",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "字符串B",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 12
+        },
+        {
+          "localized_name": "分隔符",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "title": "标准 · 画质前缀",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "high quality, single subject",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 135,
+      "type": "StringConcatenate",
+      "pos": [
+        505,
+        1190
+      ],
+      "size": [
+        262,
+        128
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "字符串A",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "字符串B",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 25
+        },
+        {
+          "localized_name": "分隔符",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "title": "2K · 画质前缀",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "high quality, detailed illustration, single subject",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 72,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1020,
+        1600
+      ],
+      "size": [
+        240,
+        86
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "为假时",
+          "name": "on_false",
+          "shape": 7,
+          "type": "STRING",
+          "link": 41
+        },
+        {
+          "localized_name": "为真时",
+          "name": "on_true",
+          "shape": 7,
+          "type": "STRING",
+          "link": 42
+        },
+        {
+          "localized_name": "切换",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "输出",
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "title": "负面底词 · 自动",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#324",
+      "bgcolor": "#4c2f6b"
+    },
+    {
+      "id": 74,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2790,
+        1165
+      ],
+      "size": [
+        250,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "为假时",
+          "name": "on_false",
+          "shape": 7,
+          "type": "STRING",
+          "link": 49
+        },
+        {
+          "localized_name": "为真时",
+          "name": "on_true",
+          "shape": 7,
+          "type": "STRING",
+          "link": 50
+        },
+        {
+          "localized_name": "切换",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "输出",
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            52
+          ]
+        }
+      ],
+      "title": "文件名前缀 · 自动",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#324",
+      "bgcolor": "#4c2f6b"
+    },
+    {
+      "id": 71,
+      "type": "ComfySwitchNode",
+      "pos": [
+        815,
+        1138
+      ],
+      "size": [
+        240,
+        86
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "为假时",
+          "name": "on_false",
+          "shape": 7,
+          "type": "STRING",
+          "link": 37
+        },
+        {
+          "localized_name": "为真时",
+          "name": "on_true",
+          "shape": 7,
+          "type": "STRING",
+          "link": 38
+        },
+        {
+          "localized_name": "切换",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "输出",
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "title": "画质前缀 · 自动",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#324",
+      "bgcolor": "#4c2f6b"
+    },
+    {
+      "id": 38,
+      "type": "StringConcatenate",
+      "pos": [
+        1020,
+        1730
+      ],
+      "size": [
+        240,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "字符串A",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 44
+        },
+        {
+          "localized_name": "字符串B",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 17
+        },
+        {
+          "localized_name": "分隔符",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "追加负面词",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 36,
+      "type": "StringConcatenate",
+      "pos": [
+        1040,
+        1138
+      ],
+      "size": [
+        250,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "字符串A",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 40
+        },
+        {
+          "localized_name": "字符串B",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 13
+        },
+        {
+          "localized_name": "分隔符",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "拼接动作与场景",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1020,
+        1860
+      ],
+      "size": [
+        240,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5,
+            20,
+            35
+          ]
+        }
+      ],
+      "title": "负向编码",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 37,
+      "type": "StringConcatenate",
+      "pos": [
+        1040,
+        1334
+      ],
+      "size": [
+        250,
+        112
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "字符串A",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 14
+        },
+        {
+          "localized_name": "字符串B",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 15
+        },
+        {
+          "localized_name": "分隔符",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            53
+          ]
+        }
+      ],
+      "title": "拼接画质后缀",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1040,
+        1447
+      ],
+      "size": [
+        240,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4,
+            19,
+            33
+          ]
+        }
+      ],
+      "title": "正向编码",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 7,
+      "type": "KSampler",
+      "pos": [
+        1680,
+        1085
+      ],
+      "size": [
+        340,
+        302
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 6
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "标准  ·  主采样",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "randomize",
+        32,
+        4.8,
+        "euler_ancestral",
+        "simple",
+        1
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 107,
+      "type": "KSampler",
+      "pos": [
+        1680,
+        1620
+      ],
+      "size": [
+        340,
+        302
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 24
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 19
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 21
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "title": "2K  ·  主采样",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "randomize",
+        28,
+        4.8,
+        "euler_ancestral",
+        "simple",
+        1
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 8,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        2070,
+        1085
+      ],
+      "size": [
+        245,
+        161
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        },
+        {
+          "localized_name": "分块尺寸",
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "重叠",
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间尺寸",
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间重叠",
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "title": "标准  ·  分块解码",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 108,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        2070,
+        1620
+      ],
+      "size": [
+        245,
+        161
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        },
+        {
+          "localized_name": "分块尺寸",
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "重叠",
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间尺寸",
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间重叠",
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "2K  ·  分块解码",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 11,
+      "type": "ImageUpscaleWithModel",
+      "title": "4 倍超分",
+      "pos": [
+        2420,
+        1788
+      ],
+      "size": [
+        286,
+        76
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 27
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 12,
+      "type": "ImageScaleBy",
+      "title": "缩放至 1344 × 2016",
+      "pos": [
+        2760,
+        1620
+      ],
+      "size": [
+        242,
+        98
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "area",
+        0.375
+      ]
+    },
+    {
+      "id": 13,
+      "type": "VAEEncodeTiled",
+      "title": "分块编码",
+      "pos": [
+        2760,
+        1806
+      ],
+      "size": [
+        242,
+        160
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 14,
+      "type": "KSampler",
+      "pos": [
+        3055,
+        1620
+      ],
+      "size": [
+        335,
+        302
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 32
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 33
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 35
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 31
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "二次精修  ·  14 步",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        43,
+        "randomize",
+        14,
+        4.5,
+        "euler_ancestral",
+        "simple",
+        0.36
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 15,
+      "type": "VAEDecodeTiled",
+      "title": "成品  ·  分块解码",
+      "pos": [
+        3440,
+        1620
+      ],
+      "size": [
+        238,
+        161
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 36
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 73,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2790,
+        1320
+      ],
+      "size": [
+        250,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "为假时",
+          "name": "on_false",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "localized_name": "为真时",
+          "name": "on_true",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 46
+        },
+        {
+          "localized_name": "切换",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "输出",
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "title": "成品选择 · 自动",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#324",
+      "bgcolor": "#4c2f6b"
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [
+        1182,
+        93
+      ],
+      "size": [
+        508,
+        761
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 48
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "成品预览与保存  ·  自动跟随模式",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "AnimaKit/Standard"
+      ]
+    },
+    {
+      "id": 162,
+      "type": "AnimaWardrobe06",
+      "title": "服装设计  ·  标准 / 2K 共用",
+      "flags": {},
+      "mode": 0,
+      "order": 29,
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "localized_name": "原正向词",
+          "link": 53
+        },
+        {
+          "name": "mode",
+          "localized_name": "服装处理",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "top",
+          "localized_name": "上身 / 外层",
+          "type": "COMBO",
+          "widget": {
+            "name": "top"
+          },
+          "link": null
+        },
+        {
+          "name": "color",
+          "localized_name": "上身颜色",
+          "type": "COMBO",
+          "widget": {
+            "name": "color"
+          },
+          "link": null
+        },
+        {
+          "name": "left",
+          "localized_name": "人物左臂",
+          "type": "COMBO",
+          "widget": {
+            "name": "left"
+          },
+          "link": null
+        },
+        {
+          "name": "right",
+          "localized_name": "人物右臂",
+          "type": "COMBO",
+          "widget": {
+            "name": "right"
+          },
+          "link": null
+        },
+        {
+          "name": "cut",
+          "localized_name": "袖型 / 袖口",
+          "type": "COMBO",
+          "widget": {
+            "name": "cut"
+          },
+          "link": null
+        },
+        {
+          "name": "sleeve_color",
+          "localized_name": "袖子颜色",
+          "type": "COMBO",
+          "widget": {
+            "name": "sleeve_color"
+          },
+          "link": null
+        },
+        {
+          "name": "collar",
+          "localized_name": "领型",
+          "type": "COMBO",
+          "widget": {
+            "name": "collar"
+          },
+          "link": null
+        },
+        {
+          "name": "inner",
+          "localized_name": "内搭",
+          "type": "COMBO",
+          "widget": {
+            "name": "inner"
+          },
+          "link": null
+        },
+        {
+          "name": "inner_color",
+          "localized_name": "内搭颜色",
+          "type": "COMBO",
+          "widget": {
+            "name": "inner_color"
+          },
+          "link": null
+        },
+        {
+          "name": "bottom",
+          "localized_name": "下装",
+          "type": "COMBO",
+          "widget": {
+            "name": "bottom"
+          },
+          "link": null
+        },
+        {
+          "name": "bottom_color",
+          "localized_name": "下装颜色",
+          "type": "COMBO",
+          "widget": {
+            "name": "bottom_color"
+          },
+          "link": null
+        },
+        {
+          "name": "legs",
+          "localized_name": "袜子 / 腿部",
+          "type": "COMBO",
+          "widget": {
+            "name": "legs"
+          },
+          "link": null
+        },
+        {
+          "name": "leg_color",
+          "localized_name": "袜子颜色",
+          "type": "COMBO",
+          "widget": {
+            "name": "leg_color"
+          },
+          "link": null
+        },
+        {
+          "name": "shoes",
+          "localized_name": "鞋靴",
+          "type": "COMBO",
+          "widget": {
+            "name": "shoes"
+          },
+          "link": null
+        },
+        {
+          "name": "shoe_color",
+          "localized_name": "鞋靴颜色",
+          "type": "COMBO",
+          "widget": {
+            "name": "shoe_color"
+          },
+          "link": null
+        },
+        {
+          "name": "detail",
+          "localized_name": "补充款式 / 图案",
+          "type": "STRING",
+          "widget": {
+            "name": "detail"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "穿搭正向词",
+          "type": "STRING",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaWardrobe06"
+      },
+      "widgets_values": [
+        "指定穿搭",
+        "针织开衫",
+        "藏蓝",
+        "长袖到手腕",
+        "同左臂",
+        "罗纹收口",
+        "随上衣",
+        "不指定",
+        "衬衫",
+        "米白",
+        "长裤",
+        "黑",
+        "不指定",
+        "不指定",
+        "不指定",
+        "不指定",
+        ""
+      ],
+      "color": "#203e43",
+      "bgcolor": "#254c50",
+      "pos": [
+        631,
+        93
+      ],
+      "size": [
+        462,
+        760
+      ]
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      2,
+      0,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      4,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      5,
+      0,
+      7,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      3,
+      "LATENT"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      8,
+      3,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      1,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      30,
+      0,
+      35,
+      1,
+      "STRING"
+    ],
+    [
+      13,
+      31,
+      0,
+      36,
+      1,
+      "STRING"
+    ],
+    [
+      14,
+      36,
+      0,
+      37,
+      0,
+      "STRING"
+    ],
+    [
+      15,
+      32,
+      0,
+      37,
+      1,
+      "STRING"
+    ],
+    [
+      16,
+      162,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      17,
+      33,
+      0,
+      38,
+      1,
+      "STRING"
+    ],
+    [
+      18,
+      38,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      19,
+      4,
+      0,
+      107,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      20,
+      5,
+      0,
+      107,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      106,
+      0,
+      107,
+      3,
+      "LATENT"
+    ],
+    [
+      22,
+      107,
+      0,
+      108,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      3,
+      0,
+      108,
+      1,
+      "VAE"
+    ],
+    [
+      24,
+      1,
+      0,
+      107,
+      0,
+      "MODEL"
+    ],
+    [
+      25,
+      30,
+      0,
+      135,
+      1,
+      "STRING"
+    ],
+    [
+      26,
+      108,
+      0,
+      11,
+      1,
+      "IMAGE"
+    ],
+    [
+      27,
+      10,
+      0,
+      11,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      28,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      29,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      3,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      31,
+      13,
+      0,
+      14,
+      3,
+      "LATENT"
+    ],
+    [
+      32,
+      1,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      33,
+      4,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      3,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      35,
+      5,
+      0,
+      14,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      36,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ],
+    [
+      37,
+      35,
+      0,
+      71,
+      0,
+      "STRING"
+    ],
+    [
+      38,
+      135,
+      0,
+      71,
+      1,
+      "STRING"
+    ],
+    [
+      39,
+      70,
+      0,
+      71,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      40,
+      71,
+      0,
+      36,
+      0,
+      "STRING"
+    ],
+    [
+      41,
+      34,
+      0,
+      72,
+      0,
+      "STRING"
+    ],
+    [
+      42,
+      134,
+      0,
+      72,
+      1,
+      "STRING"
+    ],
+    [
+      43,
+      70,
+      0,
+      72,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      44,
+      72,
+      0,
+      38,
+      0,
+      "STRING"
+    ],
+    [
+      45,
+      8,
+      0,
+      73,
+      0,
+      "IMAGE"
+    ],
+    [
+      46,
+      15,
+      0,
+      73,
+      1,
+      "IMAGE"
+    ],
+    [
+      47,
+      70,
+      0,
+      73,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      48,
+      73,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      49,
+      75,
+      0,
+      74,
+      0,
+      "STRING"
+    ],
+    [
+      50,
+      76,
+      0,
+      74,
+      1,
+      "STRING"
+    ],
+    [
+      51,
+      70,
+      0,
+      74,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      52,
+      74,
+      0,
+      9,
+      1,
+      "STRING"
+    ],
+    [
+      53,
+      37,
+      0,
+      162,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   输入与模式",
+      "bounding": [
+        0,
+        0,
+        576,
+        886
+      ],
+      "color": "#537e69",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "03   成品",
+      "bounding": [
+        1152,
+        0,
+        568,
+        886
+      ],
+      "color": "#55768f",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "04   使用说明",
+      "bounding": [
+        1752,
+        0,
+        400,
+        886
+      ],
+      "color": "#496c88",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "共用模型",
+      "bounding": [
+        0,
+        980,
+        436,
+        1040
+      ],
+      "color": "#486679",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "提示词拼接与编码",
+      "bounding": [
+        470,
+        980,
+        817,
+        1040
+      ],
+      "color": "#556c75",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "关   /   标准生成",
+      "bounding": [
+        1320,
+        980,
+        1030,
+        480
+      ],
+      "color": "#487962",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "开   /   2K 底图",
+      "bounding": [
+        1320,
+        1510,
+        1030,
+        510
+      ],
+      "color": "#715e90",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "开   /   超分与精修",
+      "bounding": [
+        2380,
+        1510,
+        1340,
+        510
+      ],
+      "color": "#715e90",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "自动选择输出与保存前缀",
+      "bounding": [
+        2380,
+        980,
+        715,
+        480
+      ],
+      "color": "#506d88",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "02   服装设计",
+      "bounding": [
+        608,
+        0,
+        512,
+        886
+      ],
+      "color": "#398983",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "version": 0.4,
+  "id": "97064881-091b-4785-aaca-5ede5c6e842f",
+  "revision": 0,
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        85,
+        125
+      ]
+    }
+  }
+}
