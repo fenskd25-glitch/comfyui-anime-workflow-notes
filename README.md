@@ -1,4 +1,8 @@
-# ComfyUI 动漫生图、视频工作流与实测笔记
+# ActionPose 与 ComfyUI 动漫生图、视频工作流
+
+**[下载 ActionPose 工作台 ZIP](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest/download/actionpose-comfyui-kit.zip)**　·　[安装与使用](actionpose-kit/README.md)　·　[交给 AI 助手配置](actionpose-kit/AGENTS.md)
+
+想从参考图识别动作、改词、调用 ComfyUI 并排看成图，下载 **ActionPose 工作台**。包内已有 06 和 09 的工作流、服装节点和人像蒙版节点。只在 ComfyUI 里搭图，选下方图片包或视频包即可。
 
 **[下载 Wan 视频工具包 ZIP](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest/download/wan-video-kit.zip)**　·　[视频安装与操作](video-kit/README.md)　·　[AI 助手安装视频包](video-kit/AGENTS.md)
 
@@ -10,6 +14,16 @@
 | **08 图生视频** | 单图、首尾帧、续写、已有视频配音。轻量对口型保留三种风格、嘴位预览与偏移微调 |
 | **09 图生图** | 剧情延展或更换人物，支持人物自动蒙版、原衣识别、保留衣服、改色、分别指定两侧袖长 |
 | **10 双视频衔接** | 直接拼接、去重复帧、淡入淡出、AI 自然过渡，按帧率对齐声音 |
+
+## 安装 ActionPose 工作台
+
+**自己安装**　完整解压，将 Windows 便携版 ComfyUI 的根目录拖到 `Install-Windows.cmd` 上。核对目标、模型条款和缺项后选 1。若已运行的 ComfyUI 刚装了新节点，请先重启它。双击 `Start-ActionPose.cmd`，选择图片，点「识别并生图」。已有图片包可复用模型。首次全装模型约 6.48 GB，单独识别约 613 MB。
+
+**复制给 AI 助手**
+
+> 请从 https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/releases/latest 下载 actionpose-comfyui-kit.zip，核对发布页 SHA-256，按包根目录的 AGENTS.md 为我的本机 ComfyUI 配置 ActionPose。先检查已有环境和可复用模型，列出缺项与下载量。在我同意后补齐缺项并启动本机服务。保留现有工作流、模板和启动参数，不开放外网端口。验证 CPU 识别、06 和 09 节点、服装选项及并排回图。没有实际生成的项目请注明，别把图片、个人路径或日志发到外部。
+
+**English** · [ActionPose](actionpose-kit/README.md) recognizes poses locally on CPU and sends editable prompts to the bundled 06/09 image workflows on your own ComfyUI instance. It also prepares Wan and SDXL prompts for copying. Open the [assistant guide](actionpose-kit/AGENTS.md) for CLI setup.
 
 ## 安装 08 和 10
 
@@ -76,7 +90,7 @@ python examples/check_edit.py before.png after.png allowed.png
 - **做过实测**　单张写字图的 CPU 标签分数、姿态描述、Anima 换人和袖口修正。姿势回归包括 5 张测试图和 7 个旧样例，含预期拒识与部分识别。
 - **检查过成片**　[七组音画衔接](docs/video.md#从成片反查第二段的起点)覆盖直接拼接、去重、叠化、AI 过渡、混合帧率和无声片段。另有一次低头侧脸的轻量口型与原生 S2V 对照。
 - **结论边界**　同一构图的五组局部像素数据不能推算其他场景的成功率。声音相关系数只能帮助定位音轨，嘴型需要逐帧看。
-- **公开内容**　图片包 [image-kit](image-kit) 与视频包 [video-kit](video-kit) 包含工作流、配套节点和安装器。提示词采用公开示例。仓库不含个人素材、成品、模型权重或运行日志。
+- **公开内容**　[ActionPose 工作台](actionpose-kit)、[图片包](image-kit) 与[视频包](video-kit) 使用公开示例。仓库不含个人素材、成品、模型权重或运行日志。
 
 欢迎在 [Issues](https://github.com/fenskd25-glitch/comfyui-anime-workflow-notes/issues) 里贴复现条件。提供裁切情况、关键标签分数、蒙版范围或输入输出帧率，通常就足以开始定位。请只分享自己有权公开的素材。
 

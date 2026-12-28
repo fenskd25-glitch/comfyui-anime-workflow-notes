@@ -1,0 +1,77 @@
+[hidden]{display:none!important}
+body{max-width:1160px;margin:18px auto 36px}
+a{color:#94c1ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.mast .row{gap:14px}
+#connect{margin:0;font-size:12px;padding:4px 10px}
+.local.offline{color:#ffc581}
+.local.offline:before{background:#f6b45c}
+#modeHint{margin-top:0}
+.modebar+#modeHint{margin-top:7px}
+#templates summary{font-size:13px}
+.inputs input[type=file]{width:100%;background:#12161d;border:1px dashed #414c5e;padding:7px;border-radius:8px}
+.inputs input[type=file]::file-selector-button{border:0;background:#2c384b;color:#e2ecff;border-radius:5px;padding:6px 13px;font:inherit;margin-right:12px;cursor:pointer}
+#fileDraw,#draw{background:#346de7;font-weight:600;padding:8px 17px}
+#fileDraw:hover,#draw:hover{background:#427df6}
+#st{margin-left:6px}
+#studio{background:#191e27;padding:16px;border-color:#343f52;scroll-margin-top:12px}
+.studio-tools{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.studio-tools label[for=workflow]{font-weight:600;font-size:16px}
+.studio-tools select{width:auto;max-width:100%;background:#11151c;padding:7px 12px;color:#dee8fa}
+.studio-tools button{margin:0}
+#ratioOption{font-size:13px;color:#cad3e2}
+#draw{margin-left:auto}
+#replacement{display:flex;align-items:center;gap:12px;margin-top:12px}
+#replacement label{white-space:nowrap}
+#replacement input{flex:1}
+#workflowHelp{margin:8px 0 12px;line-height:1.65}
+#wardrobe{padding:12px;background:#13171e;margin-top:12px;border-radius:8px}
+#clothes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#clothes label{font-size:12px;color:#bdc9da}
+#clothes label:last-child{grid-column:1/-1}
+#clothes :is(select,input){display:block;font-size:13px;margin-top:4px}
+#wardrobe .hint{margin-top:8px}
+#comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#comparison figure{margin:0;background:#10141b;border:1px solid #303948;border-radius:10px;overflow:hidden}
+#comparison figcaption{display:flex;align-items:center;gap:10px;color:#91a1b6;background:#232b37;font-size:12px;padding:8px 12px;height:38px}
+#comparison strong{font-size:14px;color:#e7ecf3;font-weight:550}
+#comparison figure+figure strong{color:#a7caff}
+#saveImage{margin-left:auto;font-weight:600}
+.canvas{display:flex;align-items:center;justify-content:center;color:#8797ad;text-align:center;width:100%;height:clamp(200px,27vw,335px);font-size:13px}
+.canvas:hover{text-decoration:none}
+.canvas[href]{cursor:zoom-in}
+.canvas img{width:100%;height:100%;object-fit:contain;display:block}
+.canvas span{padding:12px;white-space:pre-line;overflow-wrap:anywhere}
+#sourceHint.text-prompt{font-size:16px;color:#dbe4f1;max-width:90%;max-height:100%;overflow:auto}
+#comparison.portrait .canvas{height:clamp(320px,56vh,585px)}
+#comparison.empty .canvas{height:125px}
+#studio.running #resultHint:before{content:"";display:block;width:22px;height:22px;border:2px solid #314463;border-top-color:#83b4ff;margin:0 auto 12px;border-radius:50%;animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.jobline{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;gap:12px;color:#adbfda;overflow-wrap:anywhere}
+#jobStatus:not(:empty){margin-top:11px}
+#jobStatus.error{color:#ffadab}
+#jobStatus.done{color:#92e1bf}
+#elapsed{font-variant-numeric:tabular-nums;white-space:nowrap;color:#93a6bf}
+#sent{margin-top:8px}
+#sent summary{font-size:13px;color:#abbdd7;cursor:pointer}
+#sentText{font-size:13px;line-height:1.55}
+@media(max-width:800px){
+  #studio{padding:11px}
+  .studio-tools{gap:8px}
+  .studio-tools label[for=workflow]{font-size:14px}
+  #clothes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #comparison{gap:7px}
+  #comparison figcaption{padding:6px 8px;gap:6px;font-size:11px;height:auto;flex-wrap:wrap}
+  #comparison strong{font-size:13px}
+  .canvas{height:29vw;min-height:140px}
+  #comparison.portrait .canvas{height:59vw}
+}
+@media(max-width:580px){
+  #studio .studio-tools select{font-size:13px}
+  #draw{margin:0;flex:1 1 auto;font-size:13px}
+  #comparison figcaption{min-height:50px}
+  #resultSize,#sourceSize{order:3;width:100%}
+  #st{display:block;margin:4px 0 0}
+  #jobStatus{font-size:12px}
+  .mast .row{gap:8px}
+}

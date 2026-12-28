@@ -1,0 +1,36 @@
+[
+  {
+    "path": "detection/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx",
+    "source": "https://huggingface.co/Tau-J/RTMPose",
+    "url": "https://huggingface.co/Tau-J/RTMPose/resolve/cd4d7095f5cfc9cfc4f46289bee91ea4a1e1d9fd/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip",
+    "sha256": "3dea6513388889f0fff4b77bf7a26013600321b9eb9ceb0e9a400a82572f5f23",
+    "size": 101400344,
+    "archive_size": 94223081,
+    "archive_sha256": "a000224fd8ba283202bc62d4a5fcdfe353adb9f468777dbac1ea2ada2093adde",
+    "member": "end2end.onnx"
+  },
+  {
+    "path": "detection/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx",
+    "size": 54330655,
+    "sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "source": "https://huggingface.co/Tau-J/RTMPose",
+    "url": "https://huggingface.co/Tau-J/RTMPose/resolve/cd4d7095f5cfc9cfc4f46289bee91ea4a1e1d9fd/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip",
+    "archive_size": 50799818,
+    "archive_sha256": "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741",
+    "member": "end2end.onnx"
+  },
+  {
+    "path": "wd-swinv2-tagger-v3/model.onnx",
+    "size": 467460978,
+    "sha256": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "source": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3",
+    "url": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3/resolve/627aef95638667ddcaa3ac8ae625e88ea5b02f51/model.onnx"
+  },
+  {
+    "path": "wd-swinv2-tagger-v3/selected_tags.csv",
+    "size": 308468,
+    "sha256": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217",
+    "source": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3",
+    "url": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3/resolve/627aef95638667ddcaa3ac8ae625e88ea5b02f51/selected_tags.csv"
+  }
+]
